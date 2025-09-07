@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            transition: .2s;
+        }
+        body{
+            text-align: center;
+            background-color: rgb(137, 192, 146);
+        }
+        button{
+            border: solid;
+            padding: 5px;
+            border-radius: 5px;
+            box-shadow: -10px 10px ;
+            transition: .5s;
+        }
+        button:hover{
+            letter-spacing: 10px;
+        }
+        div{
+            max-width: 100%;
+        }
+        .container{
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            grid-auto-rows: minmax(100px, auto);
+            width: 100%;
+            max-width: 500px;
+            align-items: center;
+        }
+        .container .card{
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            border: solid;
+            box-shadow: -10px 10px;
+            padding: 10px;
+            background-color: bisque;
+        }
+        img{
+            width: 95%;
+            height: 95%;
+            opacity:1;
+            border: solid;
+            border-radius: 10px;
+        }
+        img:hover{
+            translate: 10px -10px;
+            box-shadow: -10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="font-family:system-ui,;">MEMORY GAME</h1>
+    <button
+        onclick="refreshStyl()"
+        id="start"
+        style="background-color: rgb(57, 121, 163);font-size: larger;padding: 10px;">
+        start >>
+    </button>
+    <div class="container" id="cont">
+        <div class="card">
+             <img  src="2222.jpg" >
+        </div>
+        <div class="card">
+             <img  src="2222.jpg" >
+        </div>
+        <div class="card">
+             <img  src="3333.jpg" >
+        </div>
+        <div class="card">
+             <img  src="4444.jpg" >
+        </div>
+        <div class="card">
+             <img  src="5555.jpg" >
+        </div>
+        <div class="card">
+             <img  src="6666.jpg" >
+        </div>
+        <div class="card">
+             <img  src="2222.jpg" >
+        </div>
+        <div class="card">
+             <img  src="2222.jpg" >
+        </div>
+        <div class="card">
+             <img  src="3333.jpg" >
+        </div>
+        <div class="card">
+             <img  src="4444.jpg" >
+        </div>
+        <div class="card">
+             <img  src="5555.jpg" >
+        </div>
+        <div class="card">
+             <img  src="6666.jpg" >
+        </div>
+    </div>
+</body>
+<script>
+let array = [
+    {id:1,url:"2222.jpg",name:"22"},
+    {id:2,url:"3333.jpg",name:"33"},
+    {id:3,url:"4444.jpg",name:"44"},
+    {id:4,url:"5555.jpg",name:"55"},
+    {id:5,url:"1111.jpg",name:"11"},
+    {id:6,url:"1111.jpg",name:"11"},
+    {id:7,url:"2222.jpg",name:"22"},
+    {id:8,url:"3333.jpg",name:"33"},
+    {id:9,url:"4444.jpg",name:"44"},
+    {id:10,url:"5555.jpg",name:"55"},
+    {id:11,url:"6666.jpg",name:"66"},
+    {id:12,url:"6666.jpg",name:"66"},
+];
+let corectArray =[]
+function refresh (){
+    array.sort(() => Math.random() - 0.2);
+    corectArray=[]
+}
+function refreshStyl() {
+    refresh();refresh();refresh();
+    document.getElementById("cont").innerHTML=""
+    for(card of array){
+        console.log(card)
+        document.getElementById("cont").innerHTML+=`
+            <div onclick="vanesh('card${card.id}',${card.name})" class="card" >
+                <img  id="card${card.id}" src="${card.url}" >
+            </div>
+        `
+    }
+    
+    setTimeout(()=>{
+        vaneshAll()
+    },1000)
+}
+var first=""
+var socend=""
+let firstid=""
+function vanesh(id,name) {
+    document.getElementById(id).style.opacity="1.0"
+    if (first==""){
+        first=name
+        console.log("first click "+id)
+        console.log(first)
+        firstid=id
+    }else if (socend==""){
+        socend=name
+        console.log("socend click")
+        console.log(socend)
+        if (socend==first&&id!=firstid){
+            corectArray.push(id,firstid)
+            console.log(corectArray)
+            document.body.style.backgroundColor="green"
+            socend=""
+            first=""
+            setTimeout(()=>{
+                vaneshAll()
+            },800)
+        }else{
+            socend=""
+            first=""
+            document.body.style.backgroundColor="red"
+            setTimeout(()=>{
+                vaneshAll()
+            },800)
+        }
+    }
+}
+function vaneshAll(){
+    const imgsArray =document.getElementsByTagName("img")
+    for (rr of imgsArray){
+        if(corectArray.includes(rr.id)){
+        }else{
+            rr.style.opacity="0.0"
+        }
+        document.body.style.backgroundColor="rgb(137, 192, 146)"
+    }
+}
+function showAll(){
+    const imgsArray =document.getElementsByTagName("img")
+    for (rr of imgsArray){
+        console.log(rr.style.opacity="0.0")
+    }
+}
+</script>
+
+</html>
